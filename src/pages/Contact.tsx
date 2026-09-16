@@ -9,7 +9,7 @@ function Contact() {
     const message = String(formData.get('message') || '')
     const subject = encodeURIComponent(`Project inquiry from ${name}`)
     const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)
-    window.location.href = `mailto:hello@ronitkhadka.com?subject=${subject}&body=${body}`
+    window.location.href = `mailto:ronitkhadka4@gmail.com?subject=${subject}&body=${body}`
   }
 
   return (
@@ -18,7 +18,7 @@ function Contact() {
       <div className="contact-layout">
         <div className="contact-intro">
           <h2>Let&apos;s make it <em>real.</em></h2>
-          <a className="email-link" href="mailto:hello@ronitkhadka.com">ronitkhadka4@gmail.com <span>↗</span></a>
+          <a className="email-link" href="mailto:ronitkhadka4@gmail.com">ronitkhadka4@gmail.com <span>↗</span></a>
           <div className="contact-details">
             <p><strong>Connect</strong> Working worldwide</p>
             <p><strong>Status</strong> Available for work</p>
