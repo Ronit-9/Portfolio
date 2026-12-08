@@ -54,6 +54,16 @@ export function useGsapAnimations(appRef: RefObject<HTMLDivElement | null>) {
         })
       })
 
+      gsap.utils.toArray<HTMLElement>('.skill-card').forEach((card) => {
+        gsap.from(card, {
+          duration: 0.8,
+          ease: 'power3.out',
+          opacity: 0,
+          scrollTrigger: { start: 'top 84%', toggleActions: 'play reverse play reverse', trigger: card },
+          y: 45,
+        })
+      })
+
       gsap.from('.contact-section > *', {
         duration: 0.9,
         ease: 'power3.out',

@@ -1,42 +1,82 @@
-import { type FormEvent } from 'react'
+import { type FormEvent, useState } from 'react'
 
 function Contact() {
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const formData = new FormData(event.currentTarget)
     const name = String(formData.get('name') || '')
     const email = String(formData.get('email') || '')
     const message = String(formData.get('message') || '')
-    const subject = encodeURIComponent(`Project inquiry from ${name}`)
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)
-    window.location.href = `mailto:ronitkhadka4@gmail.com?subject=${subject}&body=${body}`
+    const accessKey = import.meta.env.VITE_WEB3FORMS_KEY?.trim()
+
+    if (!accessKey) {
+      const subject = encodeURIComponent(`Project inquiry from ${name}`)
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)
+      window.location.href = `mailto:ronitkhadka4@gmail.com?subject=${subject}&body=${body}`
+      return
+    }
+
+    setStatus('sending')
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ access_key: accessKey, name, email, message }),
+      })
+      const result = await response.json()
+
+      if (!response.ok || !result.success) throw new Error('Submission failed')
+
+      setStatus('success')
+      event.currentTarget.reset()
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
-    <section className="contact-section page-section" id="contact">
-      <p className="eyebrow">Have a MERN project in mind?</p>
-      <div className="contact-layout">
+    <section className="mb-8 bg-(--ink) px-[3vw] pb-7 pt-21 text-(--paper) max-md:mb-4 max-md:px-4.5 max-md:pb-6 max-md:pt-16" id="contact">
+      <p className="mb-8 font-['DM_Mono'] text-[11px] uppercase tracking-[.03em] text-[#aaa79e]">Have a MERN project in mind?</p>
+      <div className="grid grid-cols-[1.15fr_.85fr] gap-[7vw] max-md:block">
         <div className="contact-intro">
-          <h2>Let&apos;s make it <em>real.</em></h2>
-          <a className="email-link" href="mailto:ronitkhadka4@gmail.com">ronitkhadka4@gmail.com <span>↗</span></a>
-          <div className="contact-details">
-            <p><strong>Connect</strong> Working worldwide</p>
-            <p><strong>Status</strong> Available for work</p>
+          <h2 className="m-0 max-w-180 text-[clamp(52px,7vw,96px)] leading-[.95] font-medium tracking-[-.06em] max-md:text-[clamp(46px,13vw,68px)]">Let&apos;s make it <em className="font-['Playfair_Display'] font-medium">real.</em></h2>
+          <a className="mt-9.5 inline-flex gap-7.5 border-b border-[#77746c] pb-2.75 font-['DM_Mono'] text-[13px] no-underline max-md:max-w-full max-md:items-center max-md:gap-3.5 max-md:text-[clamp(10px,2.8vw,13px)]" href="mailto:ronitkhadka4@gmail.com">ronitkhadka4@gmail.com <span className="text-lg text-(--acid)">↗</span></a>
+          <div className="mt-11.5 grid max-w-97.5 gap-3 border-t border-[#44443f] pt-4.5 max-md:mt-9 max-md:gap-4">
+            <p className="m-0 flex justify-between font-['DM_Mono'] text-[11px] uppercase leading-normal text-[#aaa79e] max-md:flex-wrap max-md:gap-x-4.5"><strong className="font-normal text-(--paper)">Connect</strong> Based in Kathmandu · Open to remote</p>
           </div>
         </div>
-        <form className="contact-form" onSubmit={handleSubmit}>
-          <label htmlFor="name">Your name</label>
-          <input id="name" name="name" placeholder="Jane Smith" required type="text" />
-          <label htmlFor="email">Email address</label>
-          <input id="email" name="email" placeholder="jane@company.com" required type="email" />
-          <label htmlFor="message">Tell me a little about it</label>
-          <textarea id="message" name="message" placeholder="What are you working on?" required rows={4} />
-          <button type="submit">Send inquiry <span>↗</span></button>
+        <form className="self-end grid gap-1.75 pb-1.25 max-md:mt-12 max-md:min-w-0" onSubmit={handleSubmit}>
+          <label className="mt-3.25 font-['DM_Mono'] text-[10px] uppercase text-[#aaa79e]" htmlFor="name">Your name</label>
+          <input className="w-full border-0 border-b border-[#595a52] bg-transparent px-0 pb-3 pt-2.25 font-['DM_Sans'] text-base leading-[1.4] text-(--paper) outline-none focus:border-(--acid) max-md:min-w-0" id="name" name="name" placeholder="Jane Smith" required type="text" />
+          <label className="mt-3.25 font-['DM_Mono'] text-[10px] uppercase text-[#aaa79e]" htmlFor="email">Email address</label>
+          <input className="w-full border-0 border-b border-[#595a52] bg-transparent px-0 pb-3 pt-2.25 font-['DM_Sans'] text-base leading-[1.4] text-(--paper) outline-none focus:border-(--acid) max-md:min-w-0" id="email" name="email" placeholder="jane@company.com" required type="email" />
+          <label className="mt-3.25 font-['DM_Mono'] text-[10px] uppercase text-[#aaa79e]" htmlFor="message">Tell me a little about it</label>
+          <textarea className="w-full resize-y border-0 border-b border-[#595a52] bg-transparent px-0 pb-3 pt-2.25 font-['DM_Sans'] text-base leading-[1.4] text-(--paper) outline-none focus:border-(--acid) max-md:min-w-0" id="message" name="message" placeholder="What are you working on?" required rows={4} />
+          <button
+            className="mt-5.25 flex items-center justify-between bg-(--acid) px-4 py-3.75 font-['DM_Mono'] text-[11px] font-medium uppercase text-[#1c1c1a] disabled:cursor-not-allowed disabled:opacity-60 max-md:mt-4.5 max-md:w-full"
+            disabled={status === 'sending'}
+            type="submit"
+          >
+            {status === 'sending' ? 'Sending…' : 'Send inquiry'}
+            <span aria-hidden="true">↗</span>
+          </button>
+          {status === 'success' && (
+            <p className="mt-3 font-['DM_Mono'] text-[11px] uppercase text-(--acid)" role="status">
+              Thanks! I&apos;ll reply soon.
+            </p>
+          )}
+          {status === 'error' && (
+            <p className="mt-3 font-['DM_Mono'] text-[11px] uppercase text-[#ff846c]" role="alert">
+              Couldn&apos;t send your message. Please try again.
+            </p>
+          )}
         </form>
       </div>
-      <div className="contact-footer">
+      <div className="mt-21.5 flex items-center justify-between border-t border-[#44443f] pt-4.5 font-['DM_Mono'] text-[11px] uppercase text-[#aaa79e] max-md:mt-17 max-md:flex-col max-md:items-start max-md:gap-5.5">
         <p>© Ronit Khadka</p>
-        <div className="social-links"><a href="https://www.linkedin.com/in/ronit-khadka-465562350" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://github.com/Ronit-9" target="_blank" rel="noreferrer">GitHub</a></div>
+        <div className="flex gap-6.25"><a className="no-underline" href="https://www.linkedin.com/in/ronit-khadka-465562350" target="_blank" rel="noreferrer">LinkedIn</a><a className="no-underline" href="https://github.com/Ronit-9" target="_blank" rel="noreferrer">GitHub</a></div>
       </div>
     </section>
   )

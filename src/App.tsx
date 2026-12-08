@@ -4,11 +4,11 @@ import Contact from './pages/Contact'
 import Cv from './pages/Cv'
 import Home from './pages/Home'
 import Navbar from './pages/Navbar'
+import Skills from './pages/Skills'
 import Work from './pages/Work'
 import { useGsapAnimations } from './hooks/useGsapAnimations'
 import { useRoute } from './hooks/useRoute'
 import { useTheme } from './hooks/useThem'
-import './App.css'
 
 function App() {
   const appRef = useRef<HTMLDivElement>(null)
@@ -18,11 +18,12 @@ function App() {
   useGsapAnimations(appRef)
 
   return (
-    <div className="site-shell" ref={appRef}>
+    <div className="mx-auto max-w-360 overflow-clip px-[5vw] max-md:px-5.5" ref={appRef}>
       <Navbar activePage={activePage} onNavigate={navigate} onThemeToggle={toggleTheme} theme={theme} />
       <main>
         <Home />
         <Work />
+        <Skills />
         <About />
         <Cv />
         <Contact />

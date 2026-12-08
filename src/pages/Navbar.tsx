@@ -8,7 +8,7 @@ type NavbarProps = {
   onThemeToggle: () => void
 }
 
-const pages = ['home', 'work', 'about', 'cv', 'contact'] as const
+const pages = ['home', 'work', 'skills', 'about', 'cv', 'contact'] as const
 
 function Navbar({ activePage, theme, onNavigate, onThemeToggle }: NavbarProps) {
   const navRef = useRef<HTMLElement>(null)
@@ -29,14 +29,14 @@ function Navbar({ activePage, theme, onNavigate, onThemeToggle }: NavbarProps) {
   }, [activePage])
 
   return (
-    <header className="site-header">
-      <a className="wordmark" href="#home" aria-label="Ronit Khadka home">
-        RK<span>.</span>
+    <header className="sticky top-0 z-20 flex h-21.5 items-center justify-between px-[clamp(18px,2vw,30px)] backdrop-blur-[18px] saturate-[135%] bg-(--header) border border-white/25 border-b-(--line) rounded-b-[18px] shadow-[0_12px_30px_rgba(28,28,26,.08),inset_0_1px_0_rgba(255,255,255,.35)] max-md:h-18 max-md:px-2.5">
+      <a className="text-[25px] font-bold tracking-[-1.5px] no-underline max-md:text-[22px]" href="#home" aria-label="Ronit Khadka home">
+        RK<span className="text-(--coral)">.</span>
       </a>
-      <nav className="site-nav" aria-label="Main navigation" ref={navRef}>
+      <nav className="relative flex gap-7.5 pb-2.25 max-md:gap-[clamp(5px,1.8vw,8px)]" aria-label="Main navigation" ref={navRef}>
         {pages.map((page) => (
           <a
-            className={activePage === page ? 'active' : ''}
+            className={`font-['DM_Mono'] text-[11px] uppercase tracking-[.03em] no-underline transition-colors ${activePage === page ? 'active text-(--ink)' : 'text-(--muted) hover:text-(--ink)'} max-md:text-[8px]`}
             href={`#${page}`}
             key={page}
             onClick={() => onNavigate(page)}
@@ -46,16 +46,13 @@ function Navbar({ activePage, theme, onNavigate, onThemeToggle }: NavbarProps) {
         ))}
         <span
           aria-hidden="true"
-          className="nav-indicator"
+          className="nav-indicator animate-nav-wave absolute -bottom-0.5 h-1.25 origin-center rounded-[50%] bg-(--coral) transition-[left,width] duration-550"
           style={{ left: indicator.left, width: indicator.width }}
         />
       </nav>
-      <a className="availability" href="#contact">
-        <span className="status-dot" /> Available for work
-      </a>
       <button
         aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-        className="theme-toggle"
+        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-(--line) bg-transparent text-base text-(--ink) transition hover:rotate-[12deg] hover:border-(--acid) hover:bg-(--acid) max-md:h-7.5 max-md:w-7.5"
         onClick={onThemeToggle}
         title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
         type="button"

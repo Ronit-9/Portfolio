@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-export const routes = ['home', 'work', 'about', 'cv', 'contact'] as const
+export const routes = ['home', 'work', 'skills', 'about', 'cv', 'contact'] as const
 export type Route = typeof routes[number]
 
 const getRoute = (): Route => {
