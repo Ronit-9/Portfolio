@@ -7,7 +7,12 @@ function Home() {
 
   const handlePortraitMove = (event: PointerEvent<HTMLDivElement>) => {
     const portraitStage = portraitStageRef.current
-    if (!portraitStage || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (
+      !portraitStage
+      || event.pointerType === 'touch'
+      || !window.matchMedia('(pointer: fine)').matches
+      || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) return
 
     const bounds = portraitStage.getBoundingClientRect()
     const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5
@@ -23,7 +28,7 @@ function Home() {
     <section className="grid min-h-160 grid-cols-[1.05fr_.95fr] px-[3vw] pb-26.25 pt-31 max-md:block max-md:min-h-0 max-md:px-0 max-md:pb-16 max-md:pt-21.25" id="home">
       <div className="hero-copy max-w-182.5">
         <p className="mb-8 font-['DM_Mono'] text-[11px] uppercase tracking-[.03em] text-(--muted) max-md:mb-7">MERN stack developer</p>
-        <h1 className="mb-9.5 text-[clamp(52px,6.5vw,96px)] leading-[.95] font-medium tracking-[-.06em]" aria-label="I aim to create secure and scalable projects.">
+        <h1 className="mb-9.5 text-[clamp(52px,6.5vw,96px)] leading-[.95] font-medium tracking-[-.06em] max-md:mb-7 max-md:text-[clamp(38px,11.5vw,52px)]" aria-label="I aim to create secure and scalable projects.">
           <span aria-hidden="true">
             {headlineWords.map((word, wordIndex) => (
               <Fragment key={word}>
@@ -47,7 +52,12 @@ function Home() {
           I&apos;m Ronit Khadka, a MERN stack developer building clear, useful, and quietly memorable
           full-stack web experiences for the people and teams I believe in.
         </p>
-        <a className="mt-10.75 inline-flex gap-7 border-b border-(--ink) pb-2.5 font-['DM_Mono'] text-[11px] no-underline uppercase" href="#work">See selected work <span className="text-[17px] leading-[9px] text-(--coral)">↘</span></a>
+        <a
+          className="mt-10.75 inline-flex gap-7 border-b border-(--ink) pb-2.5 font-['DM_Mono'] text-[11px] no-underline uppercase"
+          href="#work"
+        >
+          See selected work <span className="text-[17px] leading-[9px] text-(--coral)">↘</span>
+        </a>
       </div>
       <div
         className="relative h-100 w-100 justify-self-end self-center -top-13 transition-transform duration-350 perspective-[700px] max-md:top-0 max-md:mx-auto max-md:mt-9.5 max-md:h-73 max-md:w-[min(100%,292px)]"

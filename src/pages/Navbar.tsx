@@ -29,11 +29,11 @@ function Navbar({ activePage, theme, onNavigate, onThemeToggle }: NavbarProps) {
   }, [activePage])
 
   return (
-    <header className="sticky top-0 z-20 flex h-21.5 items-center justify-between px-[clamp(18px,2vw,30px)] backdrop-blur-[18px] saturate-[135%] bg-(--header) border border-white/25 border-b-(--line) rounded-b-[18px] shadow-[0_12px_30px_rgba(28,28,26,.08),inset_0_1px_0_rgba(255,255,255,.35)] max-md:h-18 max-md:px-2.5">
+    <header className="sticky top-0 z-20 flex h-21.5 items-center justify-between px-[clamp(18px,2vw,30px)] backdrop-blur-[18px] saturate-[135%] bg-(--header) border border-white/25 border-b-(--line) rounded-b-[18px] shadow-[0_12px_30px_rgba(28,28,26,.08),inset_0_1px_0_rgba(255,255,255,.35)] max-md:h-auto max-md:min-h-18 max-md:flex-wrap max-md:gap-y-1 max-md:px-2.5 max-md:py-2">
       <a className="text-[25px] font-bold tracking-[-1.5px] no-underline max-md:text-[22px]" href="#home" aria-label="Ronit Khadka home">
         RK<span className="text-(--coral)">.</span>
       </a>
-      <nav className="relative flex gap-7.5 pb-2.25 max-md:gap-[clamp(5px,1.8vw,8px)]" aria-label="Main navigation" ref={navRef}>
+      <nav className="relative flex gap-7.5 pb-2.25 max-md:order-3 max-md:w-full max-md:justify-between max-md:gap-1 max-md:px-1 max-md:pb-1" aria-label="Main navigation" ref={navRef}>
         {pages.map((page) => (
           <a
             className={`font-['DM_Mono'] text-[11px] uppercase tracking-[.03em] no-underline transition-colors ${activePage === page ? 'active text-(--ink)' : 'text-(--muted) hover:text-(--ink)'} max-md:text-[8px]`}

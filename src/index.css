@@ -66,6 +66,14 @@ h2,
 h3,
 p {
   margin-top: 0;
+  overflow-wrap: break-word;
+}
+
+img,
+svg,
+canvas,
+video {
+  max-width: 100%;
 }
 
 @keyframes nav-wave {

@@ -11,10 +11,19 @@ function Cv() {
           to reliable backend systems.
         </p>
         <div className="flex flex-wrap items-center gap-7">
-          <a className="mt-7.5 inline-flex gap-7 border-b border-(--ink) pb-2.5 font-['DM_Mono'] text-[11px] no-underline uppercase" href="/Ronit%20Khadka%20CV.pdf" rel="noreferrer" target="_blank">
+          <a
+            className="mt-7.5 inline-flex gap-7 border-b border-(--ink) pb-2.5 font-['DM_Mono'] text-[11px] no-underline uppercase"
+            href="/Ronit%20Khadka%20CV.pdf"
+            rel="noreferrer"
+            target="_blank"
+          >
             View CV <span className="text-[17px] leading-[9px] text-(--coral)">↗</span>
           </a>
-          <a className="mt-7.5 border-b border-(--line) pb-2.5 font-['DM_Mono'] text-[11px] no-underline uppercase" download="Ronit-Khadka-CV.pdf" href="/Ronit%20Khadka%20CV.pdf">
+          <a
+            className="mt-7.5 border-b border-(--line) pb-2.5 font-['DM_Mono'] text-[11px] no-underline uppercase"
+            download="Ronit-Khadka-CV.pdf"
+            href="/Ronit%20Khadka%20CV.pdf"
+          >
             Download PDF
           </a>
         </div>

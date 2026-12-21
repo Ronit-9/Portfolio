@@ -18,17 +18,19 @@ function App() {
   useGsapAnimations(appRef)
 
   return (
-    <div className="mx-auto max-w-360 overflow-clip px-[5vw] max-md:px-5.5" ref={appRef}>
-      <Navbar activePage={activePage} onNavigate={navigate} onThemeToggle={toggleTheme} theme={theme} />
-      <main>
-        <Home />
-        <Work />
-        <Skills />
-        <About />
-        <Cv />
-        <Contact />
-      </main>
-    </div>
+    <>
+      <div className="mx-auto max-w-360 overflow-clip px-[5vw] max-md:px-5.5" ref={appRef}>
+        <Navbar activePage={activePage} onNavigate={navigate} onThemeToggle={toggleTheme} theme={theme} />
+        <main>
+          <Home />
+          <Work />
+          <Skills />
+          <About />
+          <Cv />
+          <Contact />
+        </main>
+      </div>
+    </>
   )
 }
 

@@ -1,7 +1,29 @@
-import { type FormEvent, useState } from 'react'
+import { type FormEvent, useEffect, useRef, useState } from 'react'
 
 function Contact() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
+  const [copyStatus, setCopyStatus] = useState<'copied' | 'error' | null>(null)
+  const copyTimer = useRef<number | null>(null)
+
+  useEffect(() => () => {
+    if (copyTimer.current !== null) window.clearTimeout(copyTimer.current)
+  }, [])
+
+  const handleEmailCopy = async () => {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard access is unavailable')
+      await navigator.clipboard.writeText('ronitkhadka4@gmail.com')
+      setCopyStatus('copied')
+    } catch {
+      setCopyStatus('error')
+    }
+
+    if (copyTimer.current !== null) window.clearTimeout(copyTimer.current)
+    copyTimer.current = window.setTimeout(() => {
+      setCopyStatus(null)
+      copyTimer.current = null
+    }, 2000)
+  }
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -42,7 +64,22 @@ function Contact() {
       <div className="grid grid-cols-[1.15fr_.85fr] gap-[7vw] max-md:block">
         <div className="contact-intro">
           <h2 className="m-0 max-w-180 text-[clamp(52px,7vw,96px)] leading-[.95] font-medium tracking-[-.06em] max-md:text-[clamp(46px,13vw,68px)]">Let&apos;s make it <em className="font-['Playfair_Display'] font-medium">real.</em></h2>
-          <a className="mt-9.5 inline-flex gap-7.5 border-b border-[#77746c] pb-2.75 font-['DM_Mono'] text-[13px] no-underline max-md:max-w-full max-md:items-center max-md:gap-3.5 max-md:text-[clamp(10px,2.8vw,13px)]" href="mailto:ronitkhadka4@gmail.com">ronitkhadka4@gmail.com <span className="text-lg text-(--acid)">↗</span></a>
+          <div className="mt-9.5 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <button
+              aria-label="Copy email address"
+              className="inline-flex max-w-full cursor-pointer items-center gap-7.5 border-0 border-b border-[#77746c] bg-transparent p-0 pb-2.75 font-['DM_Mono'] text-[13px] text-inherit max-md:gap-3.5 max-md:text-[clamp(10px,2.8vw,13px)]"
+              onClick={handleEmailCopy}
+              type="button"
+            >
+              ronitkhadka4@gmail.com <span aria-hidden="true" className="text-lg text-(--acid)">↗</span>
+            </button>
+            <a className="font-['DM_Mono'] text-[10px] uppercase text-[#aaa79e] underline underline-offset-4" href="mailto:ronitkhadka4@gmail.com">Open mail app</a>
+            {copyStatus && (
+              <span className="font-['DM_Mono'] text-[10px] uppercase text-(--acid)" role={copyStatus === 'error' ? 'alert' : 'status'}>
+                {copyStatus === 'copied' ? 'Copied ✓' : 'Copy failed'}
+              </span>
+            )}
+          </div>
           <div className="mt-11.5 grid max-w-97.5 gap-3 border-t border-[#44443f] pt-4.5 max-md:mt-9 max-md:gap-4">
             <p className="m-0 flex justify-between font-['DM_Mono'] text-[11px] uppercase leading-normal text-[#aaa79e] max-md:flex-wrap max-md:gap-x-4.5"><strong className="font-normal text-(--paper)">Connect</strong> Based in Kathmandu · Open to remote</p>
           </div>

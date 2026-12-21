@@ -29,7 +29,7 @@ function Skills() {
       <div className="grid grid-cols-1 gap-4.5 md:grid-cols-3">
         {skillGroups.map((group) => (
           <article
-            className="skill-card min-h-0 rounded-4.5 border border-(--line) p-7 transition duration-250 hover:-translate-y-1.5 hover:border-(--coral) md:min-h-97.5"
+            className="skill-card min-h-0 rounded-4.5 border border-(--line) p-7 transition duration-250 hover:-translate-y-1.5 hover:border-(--coral) max-md:p-5 md:min-h-97.5"
             key={group.number}
           >
             <div className="flex items-start justify-between">

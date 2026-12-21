@@ -3,6 +3,8 @@ import hospitalImage from '../assets/Hospital.png';
 import sociallyImage from '../assets/Socially.png';
 import handicraftsImage from '../assets/handicraft.png';
 import crmImage from '../assets/crm.png';
+import { gsap } from '../utils/gsapHelper'
+
 const projects = [
   {
     number: '01',
@@ -75,7 +77,11 @@ const projects = [
 ];
 function Work() {
   const handleProjectMove = (event: PointerEvent<HTMLAnchorElement>) => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (
+      event.pointerType === 'touch'
+      || !window.matchMedia('(pointer: fine)').matches
+      || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) return
 
     const bounds = event.currentTarget.getBoundingClientRect()
     const horizontal = (event.clientX - bounds.left) / bounds.width - 0.5
@@ -83,8 +89,38 @@ function Work() {
     event.currentTarget.style.transform = `perspective(700px) rotateX(${vertical * -8}deg) rotateY(${horizontal * 8}deg)`
   }
 
+  const handleProjectEnter = (event: PointerEvent<HTMLAnchorElement>) => {
+    handleProjectMove(event)
+    if (
+      event.pointerType === 'touch'
+      || !window.matchMedia('(pointer: fine)').matches
+      || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) return
+
+    const image = event.currentTarget.querySelector<HTMLImageElement>('.project-preview-image')
+    if (!image) return
+
+    const scrollDistance = event.currentTarget.clientHeight - image.clientHeight
+    gsap.killTweensOf(image)
+    gsap.to(image, {
+      duration: 4,
+      ease: 'none',
+      overwrite: 'auto',
+      y: scrollDistance,
+    })
+  }
+
   const resetProject = (event: PointerEvent<HTMLAnchorElement>) => {
     event.currentTarget.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg)'
+    const image = event.currentTarget.querySelector<HTMLImageElement>('.project-preview-image')
+    if (image) {
+      gsap.to(image, {
+        duration: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 0.45,
+        ease: 'power2.out',
+        overwrite: 'auto',
+        y: 0,
+      })
+    }
   }
 
   return (
@@ -102,12 +138,13 @@ function Work() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View ${project.title} project`}
-              onPointerEnter={handleProjectMove}
+
+              onPointerEnter={handleProjectEnter}
               onPointerLeave={resetProject}
               onPointerMove={handleProjectMove}
             >
               {project.image ? (
-                <img alt={`${project.title} project preview`} className="block h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]" loading="lazy" src={project.image} />
+                <img alt={`${project.title} project preview`} className="project-preview-image block h-[114%] w-full origin-top object-cover" loading="lazy" src={project.image} />
               ) : (
                 <div aria-hidden="true" className={`flex h-full flex-col justify-between p-7 transition-transform duration-500 hover:scale-[1.03] max-md:p-5 ${project.previewColor}`}>
                   <span className="font-['DM_Mono'] text-[10px] uppercase tracking-[.08em]">{project.previewLabel}</span>
@@ -118,7 +155,7 @@ function Work() {
                   <span className="self-end font-['DM_Mono'] text-[11px] uppercase">View project ↗</span>
                 </div>
               )}
-              <span className="absolute left-5 top-5 font-['DM_Mono'] text-xs">{project.number}</span>
+              <span className="project-number absolute left-5 top-5 font-['DM_Mono'] text-xs">{project.number}</span>
             </a>
             <div className="flex min-w-0 flex-col justify-between pt-0 lg:pl-[4vw] lg:pt-0.75">
               <div>
