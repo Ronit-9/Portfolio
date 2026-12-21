@@ -66,7 +66,7 @@ const projects = [
     image: crmImage,
     previewColor: 'bg-[#dce8e7] text-[#263e3c]',
     previewLabel: 'Inventory management',
-    link: 'https://crm-multitenancy.mindriserstech.com/',
+    link: null,
     codeLink: null,
     highlights: [
       'Inventory tracking product interface',
@@ -173,7 +173,7 @@ function Work() {
                   {project.tags.map((tag) => <li className="cursor-pointer border border-(--line) px-2.5 py-1.75 font-['DM_Mono'] text-[11px] uppercase transition hover:-translate-y-0.5 hover:border-(--coral) hover:shadow-[inset_0_-2px_0_var(--coral)]" key={tag} tabIndex={0}>{tag}</li>)}
                 </ul>
                 <div className="flex flex-wrap gap-x-5 gap-y-3 font-['DM_Mono'] text-[11px] uppercase">
-                  <a className="border-b border-(--ink) pb-1 no-underline" href={project.link} target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+                  {project.link && <a className="border-b border-(--ink) pb-1 no-underline" href={project.link} target="_blank" rel="noopener noreferrer">Live demo ↗</a>}
                   {project.codeLink && <a className="border-b border-(--line) pb-1 no-underline" href={project.codeLink} target="_blank" rel="noopener noreferrer">Code ↗</a>}
                 </div>
               </div>
